@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dm7ixvblb4d07"]
+
+[ext_resource type="Script" uid="uid://b58u0xl43o1if" path="res://scenes/pan.gd" id="1_bkvwt"]
+[ext_resource type="Texture2D" uid="uid://b71jggsi4bhfw" path="res://assets/panpascua.png" id="1_siqbj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykjmh"]
+size = Vector2(48, 47)
+
+[node name="Area2D" type="Area2D" unique_id=1295127773]
+script = ExtResource("1_bkvwt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=356930591]
+texture = ExtResource("1_siqbj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431047763]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ykjmh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
